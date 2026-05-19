@@ -6,10 +6,19 @@ echo "║     Sistema de Inventario · Django       ║"
 echo "╚══════════════════════════════════════════╝"
 echo ""
 
+# Python interpreter (djongo requires Django<4.1, which needs Python<3.13)
+PYTHON_BIN="$(command -v python3.12 || command -v python3.11 || command -v python3)"
+echo "🐍 Python: $PYTHON_BIN"
+
+# Verificar MongoDB
+if ! pgrep -x mongod > /dev/null; then
+  echo "⚠️  MongoDB no está corriendo. Inicia con: brew services start mongodb-community"
+fi
+
 # Crear entorno virtual si no existe
 if [ ! -d "venv" ]; then
   echo "📦 Creando entorno virtual..."
-  python3 -m venv venv
+  "$PYTHON_BIN" -m venv venv
 fi
 
 # Activar entorno
