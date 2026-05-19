@@ -6,6 +6,7 @@
   <div class="card-header" style="background:#1e3a5f;color:#fff"><i class="bi bi-arrow-left-right me-2"></i>Nuevo movimiento</div>
   <div class="card-body p-4">
     <form method="POST">{% csrf_token %}
+      {% if form.non_field_errors %}<div class="alert alert-danger py-2" style="font-size:.85rem">{{ form.non_field_errors.0 }}</div>{% endif %}
       {% for field in form %}<div class="mb-3"><label class="form-label fw-semibold" style="font-size:.85rem">{{ field.label }}</label>{{ field }}{% if field.errors %}<div class="text-danger" style="font-size:.8rem">{{ field.errors.0 }}</div>{% endif %}</div>{% endfor %}
       <div class="d-flex gap-2 mt-3">
         <button type="submit" class="btn btn-primary"><i class="bi bi-check-circle me-1"></i>Registrar</button>

@@ -33,3 +33,20 @@ class MovimientoForm(forms.ModelForm):
             'cantidad':      forms.NumberInput(attrs={'class': 'form-control', 'min': 1}),
             'observaciones': forms.Textarea(attrs={'class': 'form-control', 'rows': 3}),
         }
+
+    def clean(self):
+        cleaned  = super().clean()
+        producto = cleaned.get('producto')
+        tipo     = cleaned.get('tipo')
+        cantidad = cleaned.get('cantidad') or 0
+
+        if producto and tipo == MovimientoInventario.SALIDA:
+            if producto.stock <= 0:
+                raise forms.ValidationError(
+                    f'No se puede registrar salida: "{producto.nombre}" no tiene stock disponible.'
+                )
+            if cantidad > producto.stock:
+                raise forms.ValidationError(
+                    f'Stock insuficiente para "{producto.nombre}". Disponible: {producto.stock}, solicitado: {cantidad}.'
+                )
+        return cleaned

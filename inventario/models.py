@@ -19,7 +19,7 @@ class Categoria(models.Model):
 class Producto(models.Model):
     nombre       = models.CharField(max_length=200)
     descripcion  = models.TextField(blank=True)
-    precio       = models.DecimalField(max_digits=10, decimal_places=2)
+    precio       = models.FloatField(default=0.0)
     stock        = models.IntegerField(default=0)
     stock_minimo = models.IntegerField(default=5)
     categoria    = models.ForeignKey(Categoria, on_delete=models.SET_NULL, null=True, blank=True)
