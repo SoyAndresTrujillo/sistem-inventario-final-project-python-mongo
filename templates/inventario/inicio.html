@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+<div class="row g-3 mb-4">
+  <div class="col-sm-4">
+    <div class="stat-card d-flex justify-content-between align-items-center">
+      <div><div class="num">{{ total_productos }}</div><div class="lbl">Productos</div></div>
+      <i class="bi bi-box"></i>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="stat-card d-flex justify-content-between align-items-center" style="border-left-color:#10b981">
+      <div><div class="num" style="color:#065f46">{{ total_categorias }}</div><div class="lbl">Categorías</div></div>
+      <i class="bi bi-tags" style="color:#10b981"></i>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="stat-card d-flex justify-content-between align-items-center" style="border-left-color:#f59e0b">
+      <div><div class="num" style="color:#92400e">{{ total_movimientos }}</div><div class="lbl">Movimientos</div></div>
+      <i class="bi bi-arrow-left-right" style="color:#f59e0b"></i>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card h-100">
+      <div class="card-header d-flex justify-content-between align-items-center" style="background:#1e3a5f;color:#fff">
+        <span><i class="bi bi-exclamation-triangle me-2"></i>Bajo stock</span>
+        <a href="{% url 'informes:bajo_stock' %}" class="badge bg-warning text-dark text-decoration-none">Ver todos</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead><tr><th>Producto</th><th>Stock</th><th>Mínimo</th></tr></thead>
+          <tbody>
+            {% for p in bajo_stock %}
+            <tr><td>{{ p.nombre }}</td>
+            <td><span class="badge bg-danger">{{ p.stock }}</span></td>
+            <td>{{ p.stock_minimo }}</td></tr>
+            {% empty %}<tr><td colspan="3" class="text-center text-muted py-3">✅ Todos los productos tienen stock suficiente</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card h-100">
+      <div class="card-header" style="background:#1e3a5f;color:#fff">
+        <i class="bi bi-clock-history me-2"></i>Últimos movimientos
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead><tr><th>Producto</th><th>Tipo</th><th>Cant.</th><th>Fecha</th></tr></thead>
+          <tbody>
+            {% for m in ultimos_movimientos %}
+            <tr>
+              <td>{{ m.producto.nombre }}</td>
+              <td><span class="badge {% if m.tipo == 'entrada' %}badge-entrada{% else %}badge-salida{% endif %}">{{ m.tipo }}</span></td>
+              <td>{{ m.cantidad }}</td>
+              <td style="font-size:.8rem">{{ m.fecha|date:"d/m/Y H:i" }}</td>
+            </tr>
+            {% empty %}<tr><td colspan="4" class="text-center text-muted py-3">Sin movimientos aún</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mt-2">
+  <div class="col-auto"><a href="{% url 'inventario:producto_crear' %}" class="btn btn-primary"><i class="bi bi-plus-circle me-1"></i>Nuevo producto</a></div>
+  <div class="col-auto"><a href="{% url 'inventario:movimiento_crear' %}" class="btn btn-outline-primary"><i class="bi bi-arrow-left-right me-1"></i>Registrar movimiento</a></div>
+</div>
+{% endblock %}

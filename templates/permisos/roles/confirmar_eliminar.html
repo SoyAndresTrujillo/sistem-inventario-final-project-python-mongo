@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Eliminar Rol{% endblock %}
+{% block page_title %}Eliminar Rol{% endblock %}
+{% block content %}
+<div class="card" style="max-width:450px"><div class="card-header bg-danger text-white"><i class="bi bi-exclamation-triangle me-2"></i>Confirmar eliminación</div>
+<div class="card-body p-4"><p>¿Eliminar el rol <strong>{{ obj.nombre }}</strong>?</p>
+<form method="POST" class="d-flex gap-2 mt-3">{% csrf_token %}
+  <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+  <a href="{% url 'permisos:rol_lista' %}" class="btn btn-outline-secondary">Cancelar</a>
+</form></div></div>
+{% endblock %}

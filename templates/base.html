@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}Sistema de Inventario{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet"/>
+  <style>
+    :root { --sidebar-w: 240px; --primary: #1e3a5f; --accent: #2d6a9f; }
+    body { background: #f0f2f5; margin: 0; font-family: 'Segoe UI', sans-serif; }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w); position: fixed; top: 0; left: 0;
+      height: 100vh; background: var(--primary); overflow-y: auto;
+      display: flex; flex-direction: column; z-index: 100;
+    }
+    .sidebar-brand {
+      padding: 20px 16px 14px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .sidebar-brand h5 { color: #fff; margin: 0; font-weight: 700; font-size: .95rem; }
+    .sidebar-brand small { color: rgba(255,255,255,.5); font-size: .72rem; }
+
+    .nav-section {
+      padding: 14px 16px 4px;
+      font-size: .68rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: rgba(255,255,255,.35);
+    }
+    .sidebar a {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 16px; color: rgba(255,255,255,.72);
+      text-decoration: none; font-size: .85rem;
+      border-left: 3px solid transparent; transition: all .15s;
+    }
+    .sidebar a:hover, .sidebar a.active {
+      color: #fff; background: rgba(255,255,255,.08);
+      border-left-color: #6eb5ff;
+    }
+    .sidebar a i { font-size: 1rem; width: 18px; text-align: center; }
+
+    .sidebar-footer {
+      margin-top: auto; padding: 14px 16px;
+      border-top: 1px solid rgba(255,255,255,.1);
+    }
+    .sidebar-footer a { font-size: .8rem; color: rgba(255,255,255,.5); }
+    .sidebar-footer a:hover { color: #fff; }
+
+    /* Main */
+    .main { margin-left: var(--sidebar-w); min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* Topbar */
+    .topbar {
+      background: #fff; border-bottom: 1px solid #e0e3e8;
+      padding: 12px 28px; display: flex; align-items: center;
+      justify-content: space-between; position: sticky; top: 0; z-index: 50;
+    }
+    .topbar .page-title { font-weight: 700; font-size: 1.05rem; color: var(--primary); }
+    .topbar .user-info { font-size: .82rem; color: #888; }
+    .topbar .user-info strong { color: var(--primary); }
+
+    /* Content */
+    .content { padding: 28px; flex: 1; }
+
+    /* Cards */
+    .card { border: none; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+    .card-header { border-radius: 12px 12px 0 0 !important; font-weight: 600; }
+
+    /* Stat cards */
+    .stat-card {
+      background: #fff; border-radius: 12px; padding: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.06);
+      border-left: 4px solid var(--accent);
+    }
+    .stat-card .num { font-size: 2rem; font-weight: 800; color: var(--primary); line-height: 1; }
+    .stat-card .lbl { font-size: .78rem; color: #888; margin-top: 4px; }
+    .stat-card i   { font-size: 1.8rem; color: var(--accent); opacity: .7; }
+
+    /* Alerts */
+    .messages-container { position: fixed; top: 70px; right: 20px; z-index: 9999; width: 300px; }
+
+    /* Badges */
+    .badge-entrada { background: #d1fae5; color: #065f46; }
+    .badge-salida  { background: #fee2e2; color: #991b1b; }
+
+    /* Table */
+    .table thead th { background: var(--primary); color: #fff; border: none; font-size: .82rem; }
+    .table tbody tr:hover { background: #eef4fb; }
+
+    /* Buttons */
+    .btn-primary   { background: var(--accent); border-color: var(--accent); }
+    .btn-primary:hover { background: var(--primary); border-color: var(--primary); }
+
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+{% if user.is_authenticated %}
+<!-- Sidebar -->
+<div class="sidebar">
+  <div class="sidebar-brand">
+    <h5><i class="bi bi-box-seam me-2"></i>SistemaInventario</h5>
+    <small>Panel de administración</small>
+  </div>
+
+  <div class="nav-section">Principal</div>
+  <a href="{% url 'inventario:inicio' %}" class="{% if request.resolver_match.namespace == 'inventario' and request.resolver_match.url_name == 'inicio' %}active{% endif %}">
+    <i class="bi bi-speedometer2"></i> Dashboard
+  </a>
+
+  <div class="nav-section">Inventario</div>
+  <a href="{% url 'inventario:producto_lista' %}" class="{% if 'producto' in request.resolver_match.url_name %}active{% endif %}">
+    <i class="bi bi-box"></i> Productos
+  </a>
+  <a href="{% url 'inventario:categoria_lista' %}" class="{% if 'categoria' in request.resolver_match.url_name %}active{% endif %}">
+    <i class="bi bi-tags"></i> Categorías
+  </a>
+  <a href="{% url 'inventario:movimiento_lista' %}" class="{% if 'movimiento' in request.resolver_match.url_name %}active{% endif %}">
+    <i class="bi bi-arrow-left-right"></i> Movimientos
+  </a>
+
+  <div class="nav-section">Usuarios</div>
+  <a href="{% url 'permisos:usuario_lista' %}" class="{% if request.resolver_match.namespace == 'permisos' and 'usuario' in request.resolver_match.url_name %}active{% endif %}">
+    <i class="bi bi-people"></i> Usuarios
+  </a>
+  <a href="{% url 'permisos:rol_lista' %}" class="{% if 'rol' in request.resolver_match.url_name %}active{% endif %}">
+    <i class="bi bi-shield-check"></i> Roles
+  </a>
+  <a href="{% url 'permisos:permiso_lista' %}" class="{% if 'permiso' in request.resolver_match.url_name %}active{% endif %}">
+    <i class="bi bi-key"></i> Permisos
+  </a>
+
+  <div class="nav-section">Informes</div>
+  <a href="{% url 'informes:stock' %}">
+    <i class="bi bi-bar-chart"></i> Stock actual
+  </a>
+  <a href="{% url 'informes:bajo_stock' %}">
+    <i class="bi bi-exclamation-triangle"></i> Bajo stock
+  </a>
+  <a href="{% url 'informes:movimientos' %}">
+    <i class="bi bi-clock-history"></i> Movimientos
+  </a>
+  <a href="{% url 'informes:categorias' %}">
+    <i class="bi bi-pie-chart"></i> Por categoría
+  </a>
+
+  <div class="sidebar-footer">
+    <a href="{% url 'auth:perfil' %}"><i class="bi bi-person-circle me-1"></i>{{ user.get_full_name|default:user.username }}</a><br>
+    <a href="{% url 'auth:logout' %}" class="mt-1 d-inline-block"><i class="bi bi-box-arrow-right me-1"></i>Cerrar sesión</a>
+  </div>
+</div>
+{% endif %}
+
+<!-- Main -->
+<div class="main">
+  {% if user.is_authenticated %}
+  <div class="topbar">
+    <span class="page-title">{% block page_title %}Dashboard{% endblock %}</span>
+    <span class="user-info"><i class="bi bi-person-fill me-1"></i>Hola, <strong>{{ user.get_full_name|default:user.username }}</strong></span>
+  </div>
+  {% endif %}
+
+  <!-- Mensajes flash -->
+  <div class="messages-container">
+    {% for msg in messages %}
+    <div class="alert alert-{% if msg.tags == 'error' %}danger{% else %}{{ msg.tags }}{% endif %} alert-dismissible fade show shadow-sm" role="alert">
+      {{ msg }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="content">
+    {% block content %}{% endblock %}
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Auto-cerrar alertas
+  setTimeout(() => {
+    document.querySelectorAll('.alert').forEach(a => {
+      new bootstrap.Alert(a).close();
+    });
+  }, 4000);
+</script>
+</body>
+</html>

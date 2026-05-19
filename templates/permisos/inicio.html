@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Permisos{% endblock %}
+{% block page_title %}Gestión de Roles y Permisos{% endblock %}
+{% block content %}
+<div class="row g-3 mb-4">
+  <div class="col-sm-4"><div class="stat-card d-flex justify-content-between align-items-center"><div><div class="num">{{ total_roles }}</div><div class="lbl">Roles</div></div><i class="bi bi-shield-check"></i></div></div>
+  <div class="col-sm-4"><div class="stat-card d-flex justify-content-between align-items-center"><div><div class="num">{{ total_permisos }}</div><div class="lbl">Permisos</div></div><i class="bi bi-key"></i></div></div>
+  <div class="col-sm-4"><div class="stat-card d-flex justify-content-between align-items-center"><div><div class="num">{{ total_usuarios }}</div><div class="lbl">Usuarios</div></div><i class="bi bi-people"></i></div></div>
+</div>
+<div class="d-flex gap-2">
+  <a href="{% url 'permisos:rol_lista' %}" class="btn btn-primary"><i class="bi bi-shield-check me-1"></i>Ver Roles</a>
+  <a href="{% url 'permisos:permiso_lista' %}" class="btn btn-outline-primary"><i class="bi bi-key me-1"></i>Ver Permisos</a>
+  <a href="{% url 'permisos:usuario_lista' %}" class="btn btn-outline-primary"><i class="bi bi-people me-1"></i>Ver Usuarios</a>
+</div>
+{% endblock %}

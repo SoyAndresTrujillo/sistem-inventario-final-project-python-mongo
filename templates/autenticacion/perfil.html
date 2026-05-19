@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Mi Perfil{% endblock %}
+{% block page_title %}Mi Perfil{% endblock %}
+{% block content %}
+<div class="card" style="max-width:500px">
+  <div class="card-header" style="background:#1e3a5f;color:#fff">
+    <i class="bi bi-person-circle me-2"></i>Información del usuario
+  </div>
+  <div class="card-body p-4">
+    <p><strong>Usuario:</strong> {{ usuario.username }}</p>
+    <p><strong>Nombre:</strong> {{ usuario.get_full_name }}</p>
+    <p><strong>Email:</strong> {{ usuario.email }}</p>
+    <p><strong>Admin:</strong> {% if usuario.is_superuser %}Sí{% else %}No{% endif %}</p>
+    <p><strong>Miembro desde:</strong> {{ usuario.date_joined|date:"d/m/Y" }}</p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Usuarios{% endblock %}
+{% block page_title %}Lista de Usuarios{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-header" style="background:#1e3a5f;color:#fff">
+    <i class="bi bi-people me-2"></i>Usuarios registrados
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead><tr><th>#</th><th>Usuario</th><th>Nombre</th><th>Email</th><th>Superusuario</th><th>Registro</th></tr></thead>
+      <tbody>
+        {% for u in usuarios %}
+        <tr>
+          <td>{{ u.id }}</td><td>{{ u.username }}</td><td>{{ u.get_full_name }}</td>
+          <td>{{ u.email }}</td>
+          <td>{% if u.is_superuser %}<span class="badge bg-warning text-dark">Admin</span>{% else %}<span class="badge bg-secondary">Usuario</span>{% endif %}</td>
+          <td>{{ u.date_joined|date:"d/m/Y" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

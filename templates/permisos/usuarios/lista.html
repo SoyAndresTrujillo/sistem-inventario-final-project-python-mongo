@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Usuarios y Roles{% endblock %}
+{% block page_title %}Usuarios y Roles{% endblock %}
+{% block content %}
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0">
+  <thead><tr><th>#</th><th>Usuario</th><th>Nombre</th><th>Rol asignado</th><th class="text-center">Acciones</th></tr></thead>
+  <tbody>
+    {% for u in usuarios %}
+    <tr>
+      <td class="text-muted" style="font-size:.8rem">{{ u.id }}</td>
+      <td class="fw-semibold">{{ u.username }}</td>
+      <td>{{ u.get_full_name|default:"—" }}</td>
+      <td>{% if u.usuario_rol.rol %}<span class="badge bg-primary">{{ u.usuario_rol.rol }}</span>{% else %}<span class="badge bg-secondary">Sin rol</span>{% endif %}</td>
+      <td class="text-center"><a href="{% url 'permisos:asignar_rol' u.pk %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-shield-check me-1"></i>Asignar rol</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table></div></div>
+{% endblock %}

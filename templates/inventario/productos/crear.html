@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Nuevo Producto{% endblock %}
+{% block page_title %}Nuevo Producto{% endblock %}
+{% block content %}
+<div class="card" style="max-width:600px">
+  <div class="card-header" style="background:#1e3a5f;color:#fff"><i class="bi bi-plus-circle me-2"></i>Crear producto</div>
+  <div class="card-body p-4">
+    <form method="POST">{% csrf_token %}
+      {% for field in form %}
+      <div class="mb-3">
+        <label class="form-label fw-semibold" style="font-size:.85rem">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}<div class="text-danger" style="font-size:.8rem">{{ field.errors.0 }}</div>{% endif %}
+      </div>{% endfor %}
+      <div class="d-flex gap-2 mt-3">
+        <button type="submit" class="btn btn-primary"><i class="bi bi-check-circle me-1"></i>Guardar</button>
+        <a href="{% url 'inventario:producto_lista' %}" class="btn btn-outline-secondary">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
